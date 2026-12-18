@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="description" content="FlaKids AI - Aplikasi belajar bahasa Inggris interaktif untuk anak SD kelas 1-6 dengan maskot Nemo, suara, kuis ketat, Percakapan Iseng, dan BOS VOICE." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>FlaKids AI - Belajar Bahasa Inggris Anak SD</title>
+  <style>
+    :root {
+      --bg-ocean: linear-gradient(160deg, #bae6fd 0%, #fef08a 48%, #bbf7d0 100%);
+      --card-bg: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --coral: #f97316;
+      --coral-dark: #c2410c;
+      --sun: #eab308;
+      --sun-dark: #a16207;
+      --mint: #10b981;
+      --mint-dark: #047857;
+      --grape: #8b5cf6;
+      --grape-dark: #5b21b6;
+      --pink: #ec4899;
+      --pink-dark: #9d174d;
+      --danger: #ef4444;
+      --danger-dark: #b91c1c;
+      --shadow-3d: 0 6px 0 rgba(15, 23, 42, 0.14), 0 12px 24px rgba(2, 132, 199, 0.14);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Trebuchet MS', 'Comic Sans MS', system-ui, -apple-system, sans-serif;
+      background: var(--bg-ocean);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 14px 14px 36px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 3px solid #38bdf8;
+      border-radius: 24px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-3d);
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #0369a1;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ea580c;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .net-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .net-online { background: #dcfce7; color: #166534; border-color: #4ade80; }
+    .net-offline { background: #fee2e2; color: #991b1b; border-color: #f87171; }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: none;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      background: #fef08a;
+      color: #854d0e;
+      box-shadow: 0 4px 0 #ca8a04;
+      transition: transform 0.1s ease;
+    }
+    .icon-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #ca8a04; }
+
+    /* Hero Banner with Nemo */
+    .hero-card {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fff7ed 0%, #e0f2fe 55%, #fae8ff 100%);
+      border: 3px solid #fb923c;
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: var(--shadow-3d);
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nemo-float {
+      animation: swimBob 2.6s ease-in-out infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes swimBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffedd5;
+      color: #c2410c;
+      border: 2px solid #fdba74;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      margin: 6px 0 4px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .hero-desc {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .points-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pt-chip {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* Section Headers */
+    .sec-head {
+      margin: 18px 2px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sec-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Level Cards */
+    .level-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .level-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-3d);
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .level-card:active { transform: scale(0.99); }
+
+    .lv-pemula { border-color: #22c55e; background: linear-gradient(120deg, #ffffff, #f0fdf4); }
+    .lv-baru { border-color: #0ea5e9; background: linear-gradient(120deg, #ffffff, #f0f9ff); }
+    .lv-pro { border-color: #a855f7; background: linear-gradient(120deg, #ffffff, #faf5ff); }
+
+    .lv-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lv-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+    .bg-green { background: #dcfce7; }
+    .bg-blue { background: #e0f2fe; }
+    .bg-purple { background: #f3e8ff; }
+
+    .lv-name { font-size: 1.08rem; font-weight: 900; margin: 0; }
+    .lv-sub { font-size: 0.8rem; color: var(--muted); margin: 2px 0 0; }
+
+    .progress-wrap {
+      margin-top: 10px;
+      background: #e2e8f0;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .bar-green { background: linear-gradient(90deg, #22c55e, #84cc16); }
+    .bar-blue { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .bar-purple { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+
+    .lv-meta {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Special Modes Grid */
+    .special-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .special-card {
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow-3d);
+      cursor: pointer;
+      border: 3px solid #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 144px;
+    }
+
+    .card-iseng {
+      background: linear-gradient(145deg, #fde047, #fb923c);
+      color: #1e293b;
+      border-color: #fef08a;
+    }
+
+    .card-boss-locked {
+      background: linear-gradient(145deg, #cbd5e1, #94a3b8);
+      color: #334155;
+      border-color: #e2e8f0;
+      opacity: 0.92;
+    }
+
+    .card-boss-unlocked {
+      background: linear-gradient(145deg, #fb7185, #e11d48);
+      color: #ffffff;
+      border-color: #fecdd3;
+    }
+
+    .special-icon { font-size: 2rem; line-height: 1; }
+    .special-title { font-size: 1rem; font-weight: 900; margin: 8px 0 4px; }
+    .special-desc { font-size: 0.76rem; font-weight: 700; line-height: 1.3; opacity: 0.92; }
+
+    /* Workspace Panel */
+    .panel {
+      display: none;
+      margin-top: 14px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 16px;
+      border: 3px solid #38bdf8;
+      box-shadow: var(--shadow-3d);
+    }
+    .panel.active { display: block; }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-back { background: #e2e8f0; color: #0f172a; box-shadow: 0 4px 0 #94a3b8; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-dark); }
+    .btn-coral { background: var(--coral); color: #fff; box-shadow: 0 4px 0 var(--coral-dark); }
+    .btn-mint { background: var(--mint); color: #fff; box-shadow: 0 4px 0 var(--mint-dark); }
+    .btn-grape { background: var(--grape); color: #fff; box-shadow: 0 4px 0 var(--grape-dark); }
+    .btn-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 0 var(--danger-dark); }
+
+    .session-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 2px 10px;
+      scrollbar-width: thin;
+    }
+
+    .s-pill {
+      min-width: 42px;
+      height: 36px;
+      border-radius: 12px;
+      border: 2px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .s-pill.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0369a1;
+    }
+
+    .vocab-stage {
+      background: linear-gradient(150deg, #f0f9ff, #fef9c3);
+      border: 3px dashed #38bdf8;
+      border-radius: 24px;
+      padding: 18px 14px;
+      text-align: center;
+      margin: 8px 0 12px;
+    }
+
+    .big-emoji {
+      font-size: 4.3rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      animation: swimBob 2.8s ease-in-out infinite;
+    }
+
+    .en-word {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #0369a1;
+      margin: 4px 0;
+    }
+
+    .id-meaning {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #15803d;
+      margin-bottom: 10px;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .status-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+    .ok-box { background: #dcfce7; color: #166534; border: 2px solid #4ade80; }
+    .err-box { background: #fee2e2; color: #991b1b; border: 2px solid #f87171; }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      background: #fff7ed;
+      border: 3px solid #fdba74;
+      border-radius: 18px;
+      padding: 12px 10px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #9a3412;
+      cursor: pointer;
+    }
+    .opt-btn:hover { background: #ffedd5; }
+
+    /* Chat Box for Percakapan Iseng & BOS VOICE */
+    .chat-log {
+      max-height: 260px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .bubble {
+      max-width: 84%;
+      padding: 9px 12px;
+      border-radius: 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .bubble-ai {
+      align-self: flex-start;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border-bottom-left-radius: 4px;
+    }
+    .bubble-user {
+      align-self: flex-end;
+      background: #fef08a;
+      color: #713f12;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .helper-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand" onclick="showHome()" style="cursor:pointer;">
+        <!-- Maskot Ikan Nemo SVG -->
+        <svg width="42" height="36" viewBox="0 0 120 96" aria-label="Maskot Nemo">
+          <path d="M92 48 L116 28 L110 48 L116 68 Z" fill="#f97316" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/>
+          <ellipse cx="56" cy="48" rx="38" ry="28" fill="#fb923c" stroke="#c2410c" stroke-width="4"/>
+          <path d="M40 22 C46 38, 46 58, 40 74 L50 74 C56 58, 56 38, 50 22 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <path d="M66 25 C71 40, 71 56, 66 71 L74 70 C79 55, 79 41, 74 26 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="31" cy="42" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="30" cy="42" r="3.5" fill="#0f172a"/>
+          <circle cx="28.8" cy="40.6" r="1.3" fill="#ffffff"/>
+          <path d="M22 53 Q27 59 33 54" fill="none" stroke="#9a3412" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">FlaKids AI 🐠</div>
+          <div class="brand-sub">SD Kelas 1–6 • Offline Ready</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span id="netBadge" class="net-pill net-online">🌐 Online</span>
+        <button id="bgmBtn" class="icon-btn" title="Backsound Musik" onclick="toggleBgm()">🎵</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="homeView">
+      <section class="hero-card">
+        <div class="nemo-float">
+          <!-- Maskot Nemo Besar -->
+          <svg width="106" height="90" viewBox="0 0 120 96" aria-label="Nemo Maskot Besar">
+            <path d="M92 48 L117 26 L110 48 L117 70 Z" fill="#f97316" stroke="#9a3412" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M52 20 Q62 5 72 21" fill="#fb923c" stroke="#9a3412" stroke-width="3.5"/>
+            <ellipse cx="56" cy="48" rx="38" ry="28" fill="#fb923c" stroke="#9a3412" stroke-width="4"/>
+            <path d="M38 22 C45 38, 45 58, 38 74 L49 74 C55 58, 55 38, 49 22 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <path d="M65 25 C70 40, 70 56, 65 71 L74 70 C79 55, 79 41, 74 26 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="30" cy="42" r="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="29" cy="42" r="3.8" fill="#0f172a"/>
+            <circle cx="27.5" cy="40.5" r="1.4" fill="#ffffff"/>
+            <circle cx="36" cy="54" r="4" fill="#f472b6" opacity="0.65"/>
+            <path d="M21 53 Q27 60 34 54" fill="none" stroke="#9a3412" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="hero-badge">⭐ Teman Belajar Nemo</span>
+          <h1 class="hero-title">Halo, Jagoan Cilik!</h1>
+          <p class="hero-desc">Belajar kosakata & kalimat bahasa Inggris dengan suara, kuis seru, dan misi akhir <strong>BOS VOICE</strong>!</p>
+          <div class="points-strip">
+            <span class="pt-chip">🌱 Pemula: <span id="ptsPemula">0</span>/1000</span>
+            <span class="pt-chip">🚀 Baru: <span id="ptsBaru">0</span>/2000</span>
+            <span class="pt-chip">🏆 Pro: <span id="ptsPro">0</span>/3000</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="sec-head">
+        <div class="sec-title">🎯 Pilih Level Belajar (50 Sesi / Level)</div>
+      </div>
+
+      <div class="level-grid">
+        <div class="level-card lv-pemula" onclick="openLevel('pemula')">
+          <div class="lv-top">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="lv-icon-box bg-green">🍎</div>
+              <div>
+                <h2 class="lv-name">1. Pemula</h2>
+                <p class="lv-sub">Buah, hewan, benda sekitar, transportasi, fasilitas & profesi</p>
+              </div>
+            </div>
+            <span style="font-size:1.3rem;">▶️</span>
+          </div>
+          <div class="progress-wrap">
+            <div id="barPemula" class="progress-bar bar-green" style="width:0%"></div>
+          </div>
+          <div class="lv-meta">
+            <span>Target Naik Level: 1.000 Poin</span>
+            <span id="pctPemula">0%</span>
+          </div>
+        </div>
+
+        <div class="level-card lv-baru" onclick="openLevel('baru')">
+          <div class="lv-top">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="lv-icon-box bg-blue">🎒</div>
+              <div>
+                <h2 class="lv-name">2. Baru Belajar</h2>
+                <p class="lv-sub">Perbanyak kosakata & mulai merangkai kalimat sederhana</p>
+              </div>
+            </div>
+            <span style="font-size:1.3rem;">▶️</span>
+          </div>
+          <div class="progress-wrap">
+            <div id="barBaru" class="progress-bar bar-blue" style="width:0%"></div>
+          </div>
+          <div class="lv-meta">
+            <span>Target Naik Level: 2.000 Poin</span>
+            <span id="pctBaru">0%</span>
+          </div>
+        </div>
+
+        <div class="level-card lv-pro" onclick="openLevel('pro')">
+          <div class="lv-top">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="lv-icon-box bg-purple">👑</div>
+              <div>
+                <h2 class="lv-name">3. Belajar Pro</h2>
+                <p class="lv-sub">Merangkai kalimat sesuai kondisi & situasi sehari-hari</p>
+              </div>
+            </div>
+            <span style="font-size:1.3rem;">▶️</span>
+          </div>
+          <div class="progress-wrap">
+            <div id="barPro" class="progress-bar bar-purple" style="width:0%"></div>
+          </div>
+          <div class="lv-meta">
+            <span>Target Tuntas: 3.000 Poin</span>
+            <span id="pctPro">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECIAL MODES -->
+      <div class="special-grid">
+        <div class="special-card card-iseng" onclick="openIseng()">
+          <div class="special-icon">💬🎤</div>
+          <div>
+            <div class="special-title">Percakapan Iseng</div>
+            <div class="special-desc">Ngobrol bahasa Inggris seru bareng Nemo (usia 5–11 th) • Voice / Chat</div>
+          </div>
+        </div>
+
+        <div id="bossCard" class="special-card card-boss-locked" onclick="openBoss()">
+          <div id="bossIcon" class="special-icon">🔒🏆</div>
+          <div>
+            <div id="bossTitle" class="special-title">BOS VOICE</div>
+            <div id="bossDesc" class="special-desc">Terbuka setelah Pemula (1000), Baru (2000), & Pro (3000) tercapai</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="helper-note">
+        💡 <strong>Mode Offline Aktif:</strong> Seluruh materi 50 sesi per level, poin, dan musik latar tersimpan di perangkat. Koneksi internet hanya dibutuhkan saat memakai fitur AI (<em>Percakapan Iseng</em> & <em>BOS VOICE</em>).
+      </p>
+    </main>
+
+    <!-- LEVEL & QUIZ WORKSPACE -->
+    <section id="levelPanel" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <button class="btn btn-back" onclick="showHome()">⬅️ Beranda</button>
+        <div id="levelBadgeTitle" style="font-weight:900;color:#0369a1;">Level</div>
+        <div id="levelScorePill" class="pt-chip">⭐ 0 Poin</div>
+      </div>
+
+      <div id="sessionStrip" class="session-strip"></div>
+
+      <div id="learnStage">
+        <div class="vocab-stage">
+          <div id="itemEmoji" class="big-emoji">🍎</div>
+          <div id="itemEn" class="en-word">Apple</div>
+          <div id="itemId" class="id-meaning">Apel (Buah segar)</div>
+          <div id="itemNote" style="font-size:0.78rem;color:#475569;font-weight:700;"></div>
+
+          <div class="row-actions">
+            <button class="btn btn-primary" onclick="speakCurrentItem()">🔊 Dengarkan</button>
+            <button class="btn btn-mint" onclick="listenRepeatItem()">🎤 Ulangi Ucap</button>
+          </div>
+          <div id="repeatFeedback" class="status-box">Wajib ucapkan kata/kalimat dengan tepat untuk lanjut!</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <button id="prevItemBtn" class="btn btn-back" onclick="prevVocab()">◀️ Sebelumnya</button>
+          <button id="nextItemBtn" class="btn btn-coral" onclick="nextVocab()" disabled>Berikutnya ▶️</button>
+        </div>
+      </div>
+
+      <div id="quizStage" style="display:none;">
+        <div id="quizHeader" style="font-weight:900;font-size:1.05rem;color:#7c2d12;margin-bottom:6px;">Kuis</div>
+        <div id="quizSub" style="font-size:0.82rem;color:#475569;font-weight:700;">Tidak ada tombol lewati. Wajib benar semua (5/5 soal)!</div>
+
+        <div class="vocab-stage" id="quizCardBox">
+          <div id="quizEmoji" class="big-emoji">🐶</div>
+          <div id="quizPrompt" style="font-size:1rem;font-weight:900;color:#0f172a;">Pilih kata bahasa Inggris yang tepat!</div>
+          <div id="quizOptions" class="option-grid"></div>
+          <div id="quizVoiceArea" style="display:none;margin-top:12px;">
+            <p style="font-size:0.85rem;font-weight:800;color:#0369a1;margin:0 0 8px;">Sebutkan nama gambar ini tanpa melihat teks jawaban!</p>
+            <button class="btn btn-mint" onclick="answerQuizVoice()">🎤 Jawab Dengan Suara</button>
+          </div>
+          <div id="quizFeedback" class="status-box" style="margin-top:12px;">Soal 1 dari 5</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERCAKAPAN ISENG PANEL -->
+    <section id="isengPanel" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="btn btn-back" onclick="showHome()">⬅️ Beranda</button>
+        <div style="font-weight:900;color:#c2410c;">💬 Percakapan Iseng (EN)</div>
+        <span style="font-size:1.2rem;">🐠</span>
+      </div>
+
+      <p style="font-size:0.8rem;color:#475569;font-weight:700;margin:8px 0;">
+        Ngobrol bahasa Inggris khusus anak usia 5–11 tahun. Topik selalu ramah, ceria, dan mudah dipahami!
+      </p>
+
+      <div class="mode-switch">
+        <button id="modeChatBtn" class="btn btn-primary" style="flex:1;" onclick="setIsengMode('chat')">⌨️ Mode Chat</button>
+        <button id="modeVoiceBtn" class="btn btn-grape" style="flex:1;" onclick="setIsengMode('voice')">🎤 Mode Voice</button>
+      </div>
+
+      <div id="isengChatLog" class="chat-log"></div>
+
+      <div id="isengChatInputRow" class="chat-input-row">
+        <input id="isengInput" class="chat-input" type="text" placeholder="Type in English... (e.g. I like cats)" onkeydown="if(event.key==='Enter') sendIsengChat()" />
+        <button class="btn btn-coral" onclick="sendIsengChat()">Kirim</button>
+      </div>
+
+      <div id="isengVoiceRow" style="display:none;text-align:center;margin-top:8px;">
+        <button class="btn btn-mint" onclick="recordIsengVoice()">🎤 Tekan & Bicara Bahasa Inggris</button>
+      </div>
+    </section>
+
+    <!-- BOS VOICE PANEL -->
+    <section id="bossPanel" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="btn btn-back" onclick="showHome()">⬅️ Beranda</button>
+        <div style="font-weight:900;color:#be123c;">🏆 BOS VOICE (2 Menit)</div>
+        <div id="bossTimer" class="pt-chip">⏱️ 02:00</div>
+      </div>
+
+      <p style="font-size:0.8rem;color:#334155;font-weight:700;margin:8px 0;">
+        Nemo akan banyak bertanya dan menanggapi jawabanmu. Syarat lulus: tingkat "nyambung" minimal <strong>85%</strong>!
+      </p>
+
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <button id="startBossBtn" class="btn btn-danger" style="flex:1;" onclick="startBossSession()">🚀 Mulai Misi 2 Menit</button>
+        <button id="talkBossBtn" class="btn btn-primary" style="flex:1;" onclick="talkToBoss()" disabled>🎤 Jawab Nemo</button>
+      </div>
+
+      <div id="bossChatLog" class="chat-log"></div>
+      <div id="bossResultBox" class="status-box" style="display:none;"></div>
+    </section>
+  </div>
+
+  <script>
+    // --- OFFLINE / ONLINE STATUS & STORAGE ---
+    const STORAGE_KEY = "flakids_ai_state_v1";
+    const defaultState = {
+      points: { pemula: 0, baru: 0, pro: 0 },
+      bossPassed: false,
+      bgmOn: true
+    };
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      refreshHomeUI();
+    }
+
+    function updateNetBadge() {
+      const badge = document.getElementById("netBadge");
+      if (navigator.onLine) {
+        badge.textContent = "🌐 Online";
+        badge.className = "net-pill net-online";
+      } else {
+        badge.textContent = "📴 Offline";
+        badge.className = "net-pill net-offline";
+      }
+    }
+    window.addEventListener("online", updateNetBadge);
+    window.addEventListener("offline", updateNetBadge);
+
+    // --- BACKSOUND WEB AUDIO API (AUTO PAUSE SAAT SUARA / MIC) ---
+    let audioCtx = null;
+    let bgmTimer = null;
+    let isSpeakingOrListening = false;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    const cheerfulNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.0, 783.99];
+    let noteIdx = 0;
+
+    function playCheerfulNote() {
+      if (!state.bgmOn || isSpeakingOrListening || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = cheerfulNotes[noteIdx % cheerfulNotes.length];
+      noteIdx++;
+
+      const now = audioCtx.currentTime;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.025, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    function startBgmLoop() {
+      if (bgmTimer) clearInterval(bgmTimer);
+      bgmTimer = setInterval(playCheerfulNote, 420);
+    }
+
+    function toggleBgm() {
+      ensureAudioCtx();
+      state.bgmOn = !state.bgmOn;
+      document.getElementById("bgmBtn").textContent = state.bgmOn ? "🎵" : "🔇";
+      if (state.bgmOn) startBgmLoop();
+      saveState();
+    }
+
+    function setVoiceBusy(busy) {
+      isSpeakingOrListening = busy;
+      if (busy && window.speechSynthesis && window.speechSynthesis.speaking) {
+        // handled per utterance
+      }
+    }
+
+    // --- SPEECH SYNTHESIS & SPEECH RECOGNITION ---
+    function speakEnglish(text, onDone) {
+      ensureAudioCtx();
+      setVoiceBusy(true);
+      if (!("speechSynthesis" in window)) {
+        setVoiceBusy(false);
+        if (onDone) onDone();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.92;
+      utter.pitch = 1.15;
+      utter.onend = () => {
+        setVoiceBusy(false);
+        if (onDone) onDone();
+      };
+      utter.onerror = () => {
+        setVoiceBusy(false);
+        if (onDone) onDone();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function recognizeEnglish(onResult, onError) {
+      ensureAudioCtx();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (onError) onError("Browser belum mendukung pengenalan suara. Coba gunakan Chrome/Android dengan izin mikrofon.");
+        return;
+      }
+      setVoiceBusy(true);
+      const rec = new SR();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+
+      rec.onresult = (e) => {
+        setVoiceBusy(false);
+        const transcript = e.results[0][0].transcript.trim();
+        if (onResult) onResult(transcript);
+      };
+      rec.onerror = (e) => {
+        setVoiceBusy(false);
+        if (onError) onError("Suara belum terdengar jelas (" + (e.error || "mic") + "). Coba ucapkan lagi ya!");
+      };
+      rec.onend = () => {
+        setVoiceBusy(false);
+      };
+      try {
+        rec.start();
+      } catch {
+        setVoiceBusy(false);
+        if (onError) onError("Mikrofon sedang sibuk. Coba lagi sebentar.");
+      }
+    }
+
+    // --- 3 LEVELS × 50 SESSIONS GENERATOR ---
+    const bankPemula = [
+      { e: "🍎", en: "Apple", id: "Apel", cat: "Buah" },
+      { e: "🍌", en: "Banana", id: "Pisang", cat: "Buah" },
+      { e: "🍊", en: "Orange", id: "Jeruk", cat: "Buah" },
+      { e: "🍇", en: "Grape", id: "Anggur", cat: "Buah" },
+      { e: "🍉", en: "Watermelon", id: "Semangka", cat: "Buah" },
+      { e: "🐶", en: "Dog", id: "Anjing", cat: "Hewan" },
+      { e: "🐱", en: "Cat", id: "Kucing", cat: "Hewan" },
+      { e: "🐦", en: "Bird", id: "Burung", cat: "Hewan" },
+      { e: "🐟", en: "Fish", id: "Ikan", cat: "Hewan" },
+      { e: "🐘", en: "Elephant", id: "Gajah", cat: "Hewan" },
+      { e: "🪑", en: "Chair", id: "Kursi", cat: "Benda Sekitar" },
+      { e: "🛏️", en: "Bed", id: "Kasur", cat: "Benda Sekitar" },
+      { e: "✏️", en: "Pencil", id: "Pensil", cat: "Benda Sekitar" },
+      { e: "📚", en: "Book", id: "Buku", cat: "Benda Sekitar" },
+      { e: "🥤", en: "Cup", id: "Gelas", cat: "Benda Sekitar" },
+      { e: "🚗", en: "Car", id: "Mobil", cat: "Transportasi" },
+      { e: "🚲", en: "Bicycle", id: "Sepeda", cat: "Transportasi" },
+      { e: "🚌", en: "Bus", id: "Bus", cat: "Transportasi" },
+      { e: "✈️", en: "Airplane", id: "Pesawat", cat: "Transportasi" },
+      { e: "⛵", en: "Boat", id: "Perahu", cat: "Transportasi" },
+      { e: "🏫", en: "School", id: "Sekolah", cat: "Fasilitas Umum" },
+      { e: "🏥", en: "Hospital", id: "Rumah Sakit", cat: "Fasilitas Umum" },
+      { e: "🏞️", en: "Park", id: "Taman", cat: "Fasilitas Umum" },
+      { e: "🏪", en: "Market", id: "Pasar", cat: "Fasilitas Umum" },
+      { e: "👮", en: "Police", id: "Polisi", cat: "Profesi" },
+      { e: "👨‍⚕️", en: "Doctor", id: "Dokter", cat: "Profesi" },
+      { e: "👩‍🏫", en: "Teacher", id: "Guru", cat: "Profesi" },
+      { e: "👨‍🚒", en: "Firefighter", id: "Pemadam Kebakaran", cat: "Profesi" },
+      { e: "👨‍🌾", en: "Farmer", id: "Petani", cat: "Profesi" },
+      { e: "🧑‍🍳", en: "Chef", id: "Koki", cat: "Profesi" }
+    ];
+
+    const bankBaru = [
+      { e: "👋", en: "I have a book", id: "Saya punya sebuah buku", cat: "Kalimat Sederhana" },
+      { e: "🐱", en: "This is a cat", id: "Ini seekor kucing", cat: "Kalimat Sederhana" },
+      { e: "🍎", en: "I like apples", id: "Saya suka apel", cat: "Kalimat Sederhana" },
+      { e: "🚲", en: "I ride a bike", id: "Saya naik sepeda", cat: "Kalimat Sederhana" },
+      { e: "🏫", en: "We go to school", id: "Kami pergi ke sekolah", cat: "Kalimat Sederhana" },
+      { e: "🥤", en: "I drink water", id: "Saya minum air", cat: "Kalimat Sederhana" },
+      { e: "🍚", en: "I eat rice", id: "Saya makan nasi", cat: "Kalimat Sederhana" },
+      { e: "⚽", en: "She plays ball", id: "Dia bermain bola", cat: "Kalimat Sederhana" },
+      { e: "📖", en: "He reads a story", id: "Dia membaca cerita", cat: "Kalimat Sederhana" },
+      { e: "🌞", en: "It is sunny today", id: "Hari ini cerah", cat: "Cuaca & Waktu" }
+    ];
+
+    const bankPro = [
+      { e: "🙏", en: "May I go to the toilet please", id: "Bolehkah saya ke toilet", cat: "Di Kelas" },
+      { e: "🙋", en: "Can you help me please", id: "Bisakah kamu membantuku", cat: "Meminta Bantuan" },
+      { e: "😊", en: "Nice to meet you my friend", id: "Senang bertemu denganmu temanku", cat: "Sapaan" },
+      { e: "🍽️", en: "I am hungry let us eat", id: "Saya lapar ayo makan", cat: "Saat Makan" },
+      { e: "💧", en: "I am thirsty please give water", id: "Saya haus tolong beri air", cat: "Kondisi Tubuh" },
+      { e: "🌧️", en: "Please take an umbrella it rains", id: "Tolong bawa payung sedang hujan", cat: "Situasi Hujan" },
+      { e: "📚", en: "I forgot my pencil at home", id: "Saya lupa pensilku di rumah", cat: "Di Sekolah" },
+      { e: "🎉", en: "Happy birthday to you", id: "Selamat ulang tahun untukmu", cat: "Perayaan" },
+      { e: "🙏", en: "Thank you very much for helping", id: "Terima kasih banyak sudah membantu", cat: "Sopansantun" },
+      { e: "🌙", en: "Good night see you tomorrow", id: "Selamat malam sampai jumpa besok", cat: "Berpamitan" }
+    ];
+
+    function build50Sessions(levelKey) {
+      const source = levelKey === "pemula" ? bankPemula : levelKey === "baru" ? bankBaru : bankPro;
+      const sessions = [];
+      for (let s = 0; s < 50; s++) {
+        const items = [];
+        for (let k = 0; k < 5; k++) {
+          const item = source[(s * 5 + k) % source.length];
+          items.push({ ...item });
+        }
+        sessions.push({ sessionNo: s + 1, items });
+      }
+      return sessions;
+    }
+
+    const curriculum = {
+      pemula: build50Sessions("pemula"),
+      baru: build50Sessions("baru"),
+      pro: build50Sessions("pro")
+    };
+
+    // --- UI NAVIGATION ---
+    let currentLevel = "pemula";
+    let currentSessionIdx = 0;
+    let currentVocabIdx = 0;
+    let repeatedFlags = [false, false, false, false, false];
+
+    function refreshHomeUI() {
+      const p1 = Math.min(state.points.pemula, 1000);
+      const p2 = Math.min(state.points.baru, 2000);
+      const p3 = Math.min(state.points.pro, 3000);
+
+      document.getElementById("ptsPemula").textContent = p1;
+      document.getElementById("ptsBaru").textContent = p2;
+      document.getElementById("ptsPro").textContent = p3;
+
+      const pct1 = Math.round((p1 / 1000) * 100);
+      const pct2 = Math.round((p2 / 2000) * 100);
+      const pct3 = Math.round((p3 / 3000) * 100);
+
+      document.getElementById("barPemula").style.width = pct1 + "%";
+      document.getElementById("barBaru").style.width = pct2 + "%";
+      document.getElementById("barPro").style.width = pct3 + "%";
+
+      document.getElementById("pctPemula").textContent = pct1 + "%";
+      document.getElementById("pctBaru").textContent = pct2 + "%";
+      document.getElementById("pctPro").textContent = pct3 + "%";
+
+      const bossUnlocked = state.points.pemula >= 1000 && state.points.baru >= 2000 && state.points.pro >= 3000;
+      const bossCard = document.getElementById("bossCard");
+      const bossIcon = document.getElementById("bossIcon");
+      const bossDesc = document.getElementById("bossDesc");
+
+      if (bossUnlocked) {
+        bossCard.className = "special-card card-boss-unlocked";
+        bossIcon.textContent = state.bossPassed ? "👑🏆" : "🔥🏆";
+        bossDesc.textContent = state.bossPassed
+          ? "LULUS! Kamu bisa mengulang kapan saja untuk tantangan seru."
+          : "Terbuka! Bicara 2 menit dengan Nemo, minimal 85% nyambung!";
+      } else {
+        bossCard.className = "special-card card-boss-locked";
+        bossIcon.textContent = "🔒🏆";
+        bossDesc.textContent = "Terbuka setelah Pemula (1000), Baru (2000), & Pro (3000) tercapai";
+      }
+
+      document.getElementById("bgmBtn").textContent = state.bgmOn ? "🎵" : "🔇";
+      updateNetBadge();
+    }
+
+    function showHome() {
+      document.getElementById("homeView").style.display = "block";
+      document.getElementById("levelPanel").classList.remove("active");
+      document.getElementById("isengPanel").classList.remove("active");
+      document.getElementById("bossPanel").classList.remove("active");
+      stopBossTimer();
+      refreshHomeUI();
+    }
+
+    function openLevel(levelKey) {
+      currentLevel = levelKey;
+      currentSessionIdx = 0;
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("isengPanel").classList.remove("active");
+      document.getElementById("bossPanel").classList.remove("active");
+      document.getElementById("levelPanel").classList.add("active");
+
+      const labelMap = { pemula: "1. Pemula", baru: "2. Baru Belajar", pro: "3. Belajar Pro" };
+      document.getElementById("levelBadgeTitle").textContent = labelMap[levelKey];
+      renderSessionStrip();
+      loadSession(0);
+    }
+
+    function renderSessionStrip() {
+      const strip = document.getElementById("sessionStrip");
+      strip.innerHTML = "";
+      for (let i = 0; i < 50; i++) {
+        const b = document.createElement("button");
+        b.className = "s-pill" + (i === currentSessionIdx ? " active" : "");
+        b.textContent = "S" + (i + 1);
+        b.onclick = () => {
+          currentSessionIdx = i;
+          renderSessionStrip();
+          loadSession(i);
+        };
+        strip.appendChild(b);
+      }
+    }
+
+    function loadSession(idx) {
+      currentVocabIdx = 0;
+      repeatedFlags = [false, false, false, false, false];
+      document.getElementById("learnStage").style.display = "block";
+      document.getElementById("quizStage").style.display = "none";
+      renderVocabItem();
+    }
+
+    function renderVocabItem() {
+      const sess = curriculum[currentLevel][currentSessionIdx];
+      const item = sess.items[currentVocabIdx];
+      document.getElementById("levelScorePill").textContent = "⭐ " + state.points[currentLevel] + " Poin";
+      document.getElementById("itemEmoji").textContent = item.e;
+      document.getElementById("itemEn").textContent = item.en;
+      document.getElementById("itemId").textContent = item.id;
+      document.getElementById("itemNote").textContent = `Sesi ${sess.sessionNo}/50 • Kosakata ${currentVocabIdx + 1}/5 • ${item.cat}`;
+
+      document.getElementById("prevItemBtn").disabled = currentVocabIdx === 0;
+      document.getElementById("nextItemBtn").disabled = !repeatedFlags[currentVocabIdx];
+
+      const fb = document.getElementById("repeatFeedback");
+      if (repeatedFlags[currentVocabIdx]) {
+        fb.className = "status-box ok-box";
+        fb.textContent = "✅ Pengucapan sudah tepat! Kamu boleh lanjut.";
+      } else {
+        fb.className = "status-box";
+        fb.textContent = "Wajib klik 'Ulangi Ucap' dan ucapkan dengan tepat agar tombol Berikutnya aktif!";
+      }
+    }
+
+    function speakCurrentItem() {
+      const item = curriculum[currentLevel][currentSessionIdx].items[currentVocabIdx];
+      speakEnglish(item.en);
+    }
+
+    function normalizeText(s) {
+      return (s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+    }
+
+    function listenRepeatItem() {
+      const item = curriculum[currentLevel][currentSessionIdx].items[currentVocabIdx];
+      const fb = document.getElementById("repeatFeedback");
+      fb.className = "status-box";
+      fb.textContent = "🎙️ Silakan ucapkan: "" + item.en + "" ...";
+
+      recognizeEnglish(
+        (spoken) => {
+          const target = normalizeText(item.en);
+          const got = normalizeText(spoken);
+          const matched = got === target || got.includes(target) || target.split(" ").every(w => got.includes(w));
+          if (matched) {
+            repeatedFlags[currentVocabIdx] = true;
+            state.points[currentLevel] += 10;
+            saveState();
+            fb.className = "status-box ok-box";
+            fb.textContent = `🎉 Hebat! Terdengar "${spoken}" (+10 Poin).`;
+            document.getElementById("nextItemBtn").disabled = false;
+          } else {
+            fb.className = "status-box err-box";
+            fb.textContent = `😅 Terdengar "${spoken}". Belum tepat untuk "${item.en}", coba ulangi lagi ya!`;
+          }
+        },
+        (errMsg) => {
+          fb.className = "status-box err-box";
+          fb.textContent = errMsg;
+        }
+      );
+    }
+
+    function prevVocab() {
+      if (currentVocabIdx > 0) {
+        currentVocabIdx--;
+        renderVocabItem();
+      }
+    }
+
+    function nextVocab() {
+      if (!repeatedFlags[currentVocabIdx]) return;
+      if (currentVocabIdx < 4) {
+        currentVocabIdx++;
+        renderVocabItem();
+      } else {
+        // Setiap 5 kosakata/sesi -> 5 Kuis Pilihan Ganda lalu 5 Kuis Voice
+        startQuizPhase("mc");
+      }
+    }
+
+    // --- QUIZ ENGINE (NO SKIP, STRICT 5/5 OR RETRY) ---
+    let quizType = "mc"; // "mc" or "voice"
+    let quizIdx = 0;
+    let quizMistakes = 0;
+
+    function startQuizPhase(type) {
+      quizType = type;
+      quizIdx = 0;
+      quizMistakes = 0;
+      document.getElementById("learnStage").style.display = "none";
+      document.getElementById("quizStage").style.display = "block";
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const items = curriculum[currentLevel][currentSessionIdx].items;
+      const target = items[quizIdx];
+
+      document.getElementById("quizHeader").textContent =
+        quizType === "mc"
+          ? `📝 Kuis Pilihan Ganda (${quizIdx + 1}/5)`
+          : `🎤 Kuis Voice Tanpa Teks (${quizIdx + 1}/5)`;
+
+      document.getElementById("quizEmoji").textContent = target.e;
+      const optBox = document.getElementById("quizOptions");
+      const voiceBox = document.getElementById("quizVoiceArea");
+      const fb = document.getElementById("quizFeedback");
+
+      fb.className = "status-box";
+      fb.textContent = `Soal ${quizIdx + 1} dari 5 • Salah saat ini: ${quizMistakes}`;
+
+      if (quizType === "mc") {
+        document.getElementById("quizPrompt").textContent = `Apa bahasa Inggris dari "${target.id}" (${target.e})?`;
+        voiceBox.style.display = "none";
+        optBox.style.display = "grid";
+        optBox.innerHTML = "";
+
+        const pool = [...bankPemula, ...bankBaru, ...bankPro].map(x => x.en).filter(w => w !== target.en);
+        const choices = [target.en];
+        while (choices.length < 4 && pool.length > 0) {
+          const pick = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+          if (!choices.includes(pick)) choices.push(pick);
+        }
+        choices.sort(() => Math.random() - 0.5);
+
+        choices.forEach(choice => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.textContent = choice;
+          btn.onclick = () => handleQuizAnswer(choice === target.en, choice);
+          optBox.appendChild(btn);
+        });
+      } else {
+        // Kuis Voice: gambar tampil tanpa kata keterangan/jawaban
+        document.getElementById("quizPrompt").textContent = "Tebak & ucapkan kata/kalimat dari gambar ini!";
+        optBox.style.display = "none";
+        optBox.innerHTML = "";
+        voiceBox.style.display = "block";
+      }
+    }
+
+    function answerQuizVoice() {
+      const target = curriculum[currentLevel][currentSessionIdx].items[quizIdx];
+      const fb = document.getElementById("quizFeedback");
+      fb.textContent = "🎙️ Mendengarkan suaramu...";
+      recognizeEnglish(
+        (spoken) => {
+          const ok = normalizeText(spoken).includes(normalizeText(target.en)) ||
+                     normalizeText(target.en).split(" ").every(w => normalizeText(spoken).includes(w));
+          handleQuizAnswer(ok, spoken);
+        },
+        (err) => {
+          fb.className = "status-box err-box";
+          fb.textContent = err;
+        }
+      );
+    }
+
+    function handleQuizAnswer(isCorrect, userAnswerText) {
+      const fb = document.getElementById("quizFeedback");
+      if (!isCorrect) {
+        quizMistakes++;
+      }
+
+      if (quizIdx < 4) {
+        quizIdx++;
+        fb.className = isCorrect ? "status-box ok-box" : "status-box err-box";
+        fb.textContent = isCorrect
+          ? `✅ Benar ("${userAnswerText}")! Lanjut ke soal ${quizIdx + 1}...`
+          : `❌ Jawaban "${userAnswerText}" belum tepat. Lanjut ke soal ${quizIdx + 1}...`;
+        setTimeout(renderQuizQuestion, 650);
+      } else {
+        // Selesai 5 soal: wajib benar semua (0 salah)
+        if (quizMistakes === 0) {
+          state.points[currentLevel] += 50;
+          saveState();
+          if (quizType === "mc") {
+            fb.className = "status-box ok-box";
+            fb.innerHTML = `🎉 Sempurna 5/5 Pilihan Ganda (+50 Poin)! Bersiap ke <strong>5 Kuis Voice</strong>...`;
+            setTimeout(() => startQuizPhase("voice"), 1000);
+          } else {
+            fb.className = "status-box ok-box";
+            fb.innerHTML = `🏆 Luar biasa 5/5 Kuis Voice (+50 Poin)! Sesi ${currentSessionIdx + 1} tuntas!`;
+            const nextBtn = document.createElement("button");
+            nextBtn.className = "btn btn-primary";
+            nextBtn.style.marginTop = "8px";
+            nextBtn.textContent = "➡️ Lanjut Sesi Berikutnya";
+            nextBtn.onclick = () => {
+              currentSessionIdx = (currentSessionIdx + 1) % 50;
+              renderSessionStrip();
+              loadSession(currentSessionIdx);
+            };
+            fb.appendChild(document.createElement("br"));
+            fb.appendChild(nextBtn);
+          }
+        } else {
+          // Ada minimal 1 kesalahan dari 5 soal -> wajib Coba Lagi
+          fb.className = "status-box err-box";
+          fb.innerHTML = `😅 Kamu salah ${quizMistakes} dari 5 soal. Ayo ulangi kuis ini sampai benar semua (5/5)!<br>`;
+          const retryBtn = document.createElement("button");
+          retryBtn.className = "btn btn-coral";
+          retryBtn.style.marginTop = "8px";
+          retryBtn.textContent = "🔄 Coba Lagi";
+          retryBtn.onclick = () => startQuizPhase(quizType);
+          fb.appendChild(retryBtn);
+        }
+      }
+    }
+
+    // --- PERCAKAPAN ISENG (AI FOR KIDS 5-11 YEARS, VOICE OR CHAT) ---
+    let isengMode = "chat";
+    const isengStarter = [
+      "Hi friend! I am Nemo! What is your favorite animal?",
+      "Cool! Do you like playing outside or drawing pictures?",
+      "Awesome! What color do you like the most?",
+      "Fun! What yummy food do you like to eat?"
+    ];
+    let isengTurn = 0;
+
+    function openIseng() {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("levelPanel").classList.remove("active");
+      document.getElementById("bossPanel").classList.remove("active");
+      document.getElementById("isengPanel").classList.add("active");
+
+      const log = document.getElementById("isengChatLog");
+      if (log.children.length === 0) {
+        addBubble("aiChat", "Hello! I am Nemo 🐠. Let's talk in simple English! What is your name?");
+      }
+    }
+
+    function setIsengMode(mode) {
+      isengMode = mode;
+      document.getElementById("isengChatInputRow").style.display = mode === "chat" ? "flex" : "none";
+      document.getElementById("isengVoiceRow").style.display = mode === "voice" ? "block" : "none";
+    }
+
+    function addBubble(targetId, text, who = "ai") {
+      const log = document.getElementById(targetId);
+      const div = document.createElement("div");
+      div.className = "bubble " + (who === "ai" ? "bubble-ai" : "bubble-user");
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function kidSafeReply(userText) {
+      // Batasan aman & ramah anak usia 5-11 tahun, bahasa Inggris sederhana
+      const clean = userText.trim();
+      const nextQ = isengStarter[isengTurn % isengStarter.length];
+      isengTurn++;
+      if (!clean) {
+        return "I didn't hear you clearly! " + nextQ;
+      }
+      return `Nice! "${clean}" sounds fun! ` + nextQ;
+    }
+
+    function sendIsengChat() {
+      const inp = document.getElementById("isengInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+      addBubble("isengChatLog", text, "user");
+
+      if (!navigator.onLine) {
+        addBubble("isengChatLog", "📴 You are offline right now. Please connect to the internet to chat with AI!", "ai");
+        return;
+      }
+
+      const reply = kidSafeReply(text);
+      setTimeout(() => {
+        addBubble("isengChatLog", reply, "ai");
+        speakEnglish(reply);
+      }, 300);
+    }
+
+    function recordIsengVoice() {
+      if (!navigator.onLine) {
+        addBubble("isengChatLog", "📴 You are offline right now. Connect to the internet for AI Voice chat!", "ai");
+        return;
+      }
+      recognizeEnglish(
+        (spoken) => {
+          addBubble("isengChatLog", spoken, "user");
+          const reply = kidSafeReply(spoken);
+          addBubble("isengChatLog", reply, "ai");
+          speakEnglish(reply);
+        },
+        (err) => {
+          addBubble("isengChatLog", err, "ai");
+        }
+      );
+    }
+
+    // --- BOS VOICE (UNLOCKED AFTER ALL LEVELS, 2 MIN, >= 85% NYAMBUNG) ---
+    const bossQuestions = [
+      { q: "Hi champion! Welcome to Boss Voice! What is your favorite fruit and why?", keys: ["apple", "banana", "orange", "mango", "sweet", "fresh", "like", "fruit"] },
+      { q: "Great! If you go to school in the morning, what do you bring in your bag?", keys: ["book", "pencil", "pen", "ruler", "bag", "notebook", "bring", "school"] },
+      { q: "Nice answer! When it rains outside, what should you use so you stay dry?", keys: ["umbrella", "raincoat", "coat", "wait", "home", "rain"] },
+      { q: "Awesome! What animal can swim in the ocean like me, Nemo?", keys: ["fish", "shark", "whale", "dolphin", "turtle", "crab", "swim", "sea"] },
+      { q: "Last question! What do you say when someone helps you?", keys: ["thank", "thanks", "grateful", "happy", "please"] }
+    ];
+
+    let bossTimerInterval = null;
+    let bossSecondsLeft = 120;
+    let bossActive = false;
+    let bossQIdx = 0;
+    let bossScores = [];
+
+    function openBoss() {
+      const unlocked = state.points.pemula >= 1000 && state.points.baru >= 2000 && state.points.pro >= 3000;
+      if (!unlocked) {
+        alert("BOS VOICE masih terkunci! Selesaikan Pemula (1000), Baru Belajar (2000), dan Belajar Pro (3000) terlebih dahulu.");
+        return;
+      }
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("levelPanel").classList.remove("active");
+      document.getElementById("isengPanel").classList.remove("active");
+      document.getElementById("bossPanel").classList.add("active");
+      resetBossUI();
+    }
+
+    function resetBossUI() {
+      stopBossTimer();
+      bossSecondsLeft = 120;
+      bossActive = false;
+      bossQIdx = 0;
+      bossScores = [];
+      document.getElementById("bossTimer").textContent = "⏱️ 02:00";
+      document.getElementById("bossChatLog").innerHTML = "";
+      document.getElementById("bossResultBox").style.display = "none";
+      document.getElementById("talkBossBtn").disabled = true;
+      document.getElementById("startBossBtn").disabled = false;
+    }
+
+    function stopBossTimer() {
+      if (bossTimerInterval) {
+        clearInterval(bossTimerInterval);
+        bossTimerInterval = null;
+      }
+    }
+
+    function startBossSession() {
+      if (!navigator.onLine) {
+        const res = document.getElementById("bossResultBox");
+        res.style.display = "block";
+        res.className = "status-box err-box";
+        res.textContent = "📴 Koneksi internet diperlukan untuk percakapan AI BOS VOICE!";
+        return;
+      }
+      resetBossUI();
+      bossActive = true;
+      document.getElementById("startBossBtn").disabled = true;
+      document.getElementById("talkBossBtn").disabled = false;
+      document.getElementById("bossResultBox").style.display = "none";
+
+      const firstQ = bossQuestions[0].q;
+      addBubble("bossChatLog", firstQ, "ai");
+      speakEnglish(firstQ);
+
+      bossTimerInterval = setInterval(() => {
+        bossSecondsLeft--;
+        const m = String(Math.floor(bossSecondsLeft / 60)).padStart(2, "0");
+        const s = String(bossSecondsLeft % 60).padStart(2, "0");
+        document.getElementById("bossTimer").textContent = `⏱️ ${m}:${s}`;
+        if (bossSecondsLeft <= 0) {
+          finishBossEvaluation();
+        }
+      }, 1000);
+    }
+
+    function talkToBoss() {
+      if (!bossActive) return;
+      const qObj = bossQuestions[bossQIdx % bossQuestions.length];
+      recognizeEnglish(
+        (spoken) => {
+          addBubble("bossChatLog", spoken, "user");
+          const words = normalizeText(spoken).split(/\s+/).filter(Boolean);
+          const hit = qObj.keys.some(k => normalizeText(spoken).includes(k));
+          // Penilaian tingkat "nyambung" jawaban dengan pertanyaan AI
+          const nyambungScore = words.length === 0 ? 0 : hit ? 95 : (words.length >= 3 ? 65 : 35);
+          bossScores.push(nyambungScore);
+
+          bossQIdx++;
+          if (bossQIdx >= bossQuestions.length) {
+            finishBossEvaluation();
+          } else {
+            const nextObj = bossQuestions[bossQIdx];
+            const ack = hit ? "Great answer! " : "Let's try another one! ";
+            const fullMsg = ack + nextObj.q;
+            addBubble("bossChatLog", fullMsg, "ai");
+            speakEnglish(fullMsg);
+          }
+        },
+        (err) => {
+          addBubble("bossChatLog", err, "ai");
+        }
+      );
+    }
+
+    function finishBossEvaluation() {
+      stopBossTimer();
+      bossActive = false;
+      document.getElementById("talkBossBtn").disabled = true;
+      document.getElementById("startBossBtn").disabled = false;
+
+      const avg = bossScores.length === 0
+        ? 0
+        : Math.round(bossScores.reduce((a, b) => a + b, 0) / bossScores.length);
+
+      const res = document.getElementById("bossResultBox");
+      res.style.display = "block";
+
+      if (avg >= 85) {
+        state.bossPassed = true;
+        saveState();
+        res.className = "status-box ok-box";
+        res.innerHTML = `🏆 SELAMAT! Tingkat nyambung percakapan: <strong>${avg}%</strong> (Syarat lulus ≥ 85%). Kamu menaklukkan BOS VOICE!`;
+      } else {
+        res.className = "status-box err-box";
+        res.innerHTML = `😅 <strong>BELUM LULUS</strong>! Tingkat nyambung percakapan baru <strong>${avg}%</strong> (perlu minimal 85%).<br>
+          <button class="btn btn-coral" style="margin-top:8px;" onclick="startBossSession()">🔄 Coba Lagi</button>`;
+      }
+    }
+
+    // --- INIT ---
+    refreshHomeUI();
+    startBgmLoop();
+  </script>
+</body>
+</html>
